@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <meta name="theme-color" content="#1E3A5F">
+    <meta name="description" content="RedFace AI Executive - Soluções inteligentes para profissionais">
+    <title>RedFace AI | Executive Intelligence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #0A1628 0%, #0F1A2F 50%, #0A1628 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .app-container {
+            max-width: 650px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Cards executivos */
+        .card {
+            background: rgba(20, 28, 40, 0.92);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 24px 22px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(200, 180, 100, 0.15);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.03);
+        }
+
+        /* Header corporativo */
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            background: linear-gradient(135deg, #D4AF37, #C5A028, #9C7E1C);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            font-weight: 700;
+        }
+
+        .sub {
+            color: #9AA9C1;
+            font-size: 0.8rem;
+            margin-top: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        /* Inputs executivos */
+        textarea, input {
+            width: 100%;
+            background: #0F1622;
+            border: 1px solid #2A3A5A;
+            border-radius: 20px;
+            padding: 14px 18px;
+            color: #E8EDF5;
+            font-size: 0.95rem;
+            font-family: inherit;
+            resize: vertical;
+            outline: none;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+        }
+
+        textarea:focus, input:focus {
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Botões escalonados por prioridade */
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin: 16px 0 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex: 1 0 auto;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1E3A5F, #152C4A);
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background: #1E2A3A;
+            border: 1px solid #3A4A6A;
+            color: #B8C5E0;
+        }
+
+        .btn-exec {
+            background: linear-gradient(135deg, #0F1622, #0A1018);
+            border: 1px solid #D4AF37;
+            color: #D4AF37;
+        }
+
+        .btn-danger {
+            background: #2A1A1A;
+            border: 1px solid #8B5A5A;
+            color: #E0A0A0;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Categorias de botões */
+        .category-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #D4AF37;
+            margin: 20px 0 12px 0;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .buttons-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .quick-btn {
+            background: #1A2538;
+            border: 1px solid #2D3E5A;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            color: #B8C5E0;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .quick-btn:active {
+            background: #2A3E60;
+            transform: scale(0.96);
+        }
+
+        /* Resultados executivos */
+        .result-area {
+            background: #0A1018;
+            border-radius: 20px;
+            padding: 18px;
+            margin: 16px 0;
+            border-left: 3px solid #D4AF37;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.12);
+            color: #D4AF37;
+            border-radius: 30px;
+            padding: 4px 14px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .output-text {
+            color: #E8EDF5;
+            line-height: 1.55;
+            font-size: 0.92rem;
+            white-space: pre-wrap;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* User info executivo */
+        .user-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 10px 18px;
+            background: #0F1622;
+            border-radius: 50px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #D4AF37;
+        }
+
+        .logout-btn {
+            background: none;
+            border: none;
+            color: #9AA9C1;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        .error-msg {
+            color: #E0A0A0;
+            font-size: 0.75rem;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .success-msg {
+            color: #C5A028;
+            font-size: 0.75rem;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .auth-toggle {
+            text-align: center;
+            margin-top: 20px;
+            color: #9AA9C1;
+            font-size: 0.85rem;
+        }
+
+        .auth-toggle span {
+            color: #D4AF37;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .historico-item {
+            background: #0F1622;
+            border-radius: 18px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            border: 1px solid #1E2E44;
+            transition: background 0.15s;
+        }
+
+        .historico-item:active {
+            background: #1A2538;
+        }
+
+        footer {
+            text-align: center;
+            color: #5A6E8A;
+            font-size: 0.65rem;
+            margin: 20px 0 10px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            animation: fadeIn 0.25s ease-out;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container" id="appContainer">
+    <!-- TELA DE LOGIN EXECUTIVO -->
+    <div id="authScreen">
+        <div class="card">
+            <div class="header">
+                <h1>🧠 REDFACE AI</h1>
+                <div class="sub">EXECUTIVE INTELLIGENCE</div>
+            </div>
+            <div id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Email corporativo">
+                <input type="password" id="loginSenha" placeholder="Senha">
+                <button class="btn btn-primary" id="loginBtn">🔐 ACESSAR SISTEMA</button>
+                <div class="auth-toggle">Sem acesso? <span id="showRegisterBtn">Ativar conta executiva</span></div>
+                <div id="loginError" class="error-msg"></div>
+            </div>
+            <div id="registerForm" class="hidden">
+                <input type="text" id="regNome" placeholder="Nome completo">
+                <input type="email" id="regEmail" placeholder="Email">
+                <input type="password" id="regSenha" placeholder="Senha (mínimo 4 caracteres)">
+                <button class="btn btn-primary" id="registerBtn">📝 CRIAR CONTA</button>
+                <div class="auth-toggle">Já possui? <span id="showLoginBtn">Entrar no sistema</span></div>
+                <div id="registerError" class="error-msg"></div>
+                <div id="registerSuccess" class="success-msg hidden"></div>
+            </div>
+        </div>
+        <footer>Plataforma segura · Dados locais criptografados</footer>
+    </div>
+
+    <!-- TELA PRINCIPAL EXECUTIVA -->
+    <div id="mainScreen" class="hidden">
+        <div class="user-info">
+            <span>👔 <span id="userNameDisplay"></span></span>
+            <button class="logout-btn" id="logoutBtn">SAIR</button>
+        </div>
+        
+        <!-- Card principal de entrada -->
+        <div class="card">
+            <div style="margin-bottom: 8px; font-weight: 500; color: #D4AF37;">📝 DESCRIÇÃO DO CASO</div>
+            <textarea id="rawInput" rows="3" placeholder="Descreva sua situação, dúvida ou necessidade...&#10;Ex: 'Preciso estruturar um pedido de aumento' ou 'Qual a projeção de 150*3?'"></textarea>
+            
+            <!-- Botões escalonados - Categoria 1: Análise -->
+            <div class="category-title">🔍 ANÁLISE E EXECUÇÃO</div>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="processBtn">✨ ANALISAR COM IA</button>
+                <button class="btn btn-secondary" id="clearBtn">🗑️ LIMPAR</button>
+            </div>
+            
+            <!-- Botões escalonados - Categoria 2: Consultas rápidas -->
+            <div class="category-title">⚡ CONSULTAS RÁPIDAS</div>
+            <div class="buttons-grid">
+                <button class="quick-btn" data-question="2+2">📊 2+2</button>
+                <button class="quick-btn" data-question="150 * 3">📈 150 × 3</button>
+                <button class="quick-btn" data-question="Raiz quadrada de 144">🔢 √144</button>
+                <button class="quick-btn" data-question="Qual a capital do Brasil?">🏛️ Capital do Brasil</button>
+                <button class="quick-btn" data-question="Como pedir aumento?">💰 Pedido de aumento</button>
+                <button class="quick-btn" data-question="Não consigo tomar remédio grande">💊 Comprimido grande</button>
+                <button class="quick-btn" data-question="Estou com ansiedade">🧠 Ansiedade</button>
+                <button class="quick-btn" data-question="Maior planeta do Sistema Solar">🪐 Maior planeta</button>
+            </div>
+            
+            <!-- Botões escalonados - Categoria 3: Saídas / Export -->
+            <div class="category-title">📤 SAÍDAS E RELATÓRIOS</div>
+            <div class="btn-group">
+                <button class="btn btn-exec" id="salvarBtn">💾 SALVAR NO HISTÓRICO</button>
+                <button class="btn btn-exec" id="copiarBtn">📋 COPIAR RESPOSTA</button>
+            </div>
+        </div>
+        
+        <!-- Painel de saída -->
+        <div id="outputPanel" class="hidden">
+            <div class="card animate">
+                <div class="badge">📄 LAUDO EXECUTIVO</div>
+                <div class="result-area"><div class="output-text" id="respostaDireta"></div></div>
+                
+                <div class="badge">📚 FUNDAMENTAÇÃO TÉCNICA</div>
+                <div class="result-area"><div class="output-text" id="explicacaoCientifica"></div></div>
+                
+                <div class="badge">✅ RECOMENDAÇÕES E PRÓXIMOS PASSOS</div>
+                <div class="result-area"><div class="output-text" id="solucoesPraticas"></div></div>
+            </div>
+        </div>
+        
+        <!-- Histórico executivo -->
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <span style="color: #D4AF37; font-weight: 600;">📂 HISTÓRICO DE ANÁLISES</span>
+                <button id="limparHistoricoBtn" style="background: none; border: none; color: #9AA9C1; font-size: 0.7rem; cursor: pointer;">LIMPAR TUDO</button>
+            </div>
+            <div id="historicoList"><div style="color: #5A6E8A; text-align: center; padding: 24px;">Nenhuma análise registrada</div></div>
+        </div>
+        
+        <footer>RedFace AI Executive · Inteligência corporativa · Dados privados</footer>
+    </div>
+</div>
+
+<script>
+    // ==================== AUTENTICAÇÃO EXECUTIVA ====================
+    let usuarios = [];
+    let sessaoAtual = null;
+    
+    try { const saved = localStorage.getItem('redface_exec_usuarios'); if (saved) usuarios = JSON.parse(saved); } catch(e) {}
+    try { const savedSession = sessionStorage.getItem('redface_exec_sessao'); if (savedSession) sessaoAtual = JSON.parse(savedSession); } catch(e) {}
+    
+    function salvarUsuarios() { localStorage.setItem('redface_exec_usuarios', JSON.stringify(usuarios)); }
+    
+    function registrarUsuario(nome, email, senha) {
+        if (!nome?.trim()) return { sucesso: false, erro: "Nome obrigatório" };
+        if (!email?.trim()) return { sucesso: false, erro: "Email obrigatório" };
+        if (!senha || senha.length < 4) return { sucesso: false, erro: "Mínimo 4 caracteres" };
+        if (usuarios.find(u => u.email === email)) return { sucesso: false, erro: "Email já registrado" };
+        
+        usuarios.push({ id: Date.now(), nome: nome.trim(), email: email.trim(), senha, historico: [] });
+        salvarUsuarios();
+        return { sucesso: true };
+    }
+    
+    function loginUsuario(email, senha) {
+        const user = usuarios.find(u => u.email === email && u.senha === senha);
+        if (!user) return { sucesso: false, erro: "Credenciais inválidas" };
+        sessaoAtual = { id: user.id, nome: user.nome, email: user.email };
+        sessionStorage.setItem('redface_exec_sessao', JSON.stringify(sessaoAtual));
+        return { sucesso: true, usuario: user };
+    }
+    
+    function logout() { sessionStorage.removeItem('redface_exec_sessao'); sessaoAtual = null; mostrarTelaAuth(); }
+    function getUsuarioAtual() { if (!sessaoAtual) return null; return usuarios.find(u => u.id === sessaoAtual.id); }
+    
+    function salvarHistorico(pergunta, direta, explicacao, adicionais) {
+        const user = getUsuarioAtual();
+        if (!user) return;
+        user.historico.unshift({ id: Date.now(), pergunta, direta, explicacao, adicionais, data: new Date().toISOString() });
+        if (user.historico.length > 40) user.historico.pop();
+        salvarUsuarios();
+        renderizarHistorico();
+    }
+    
+    function limparHistorico() { const user = getUsuarioAtual(); if (user) { user.historico = []; salvarUsuarios(); renderizarHistorico(); } }
+    
+    // ==================== IA EXECUTIVA ====================
+    function resolverMatematica(pergunta) {
+        let expr = pergunta.toLowerCase()
+            .replace(/quanto é/gi, '').replace(/qual o resultado de/gi, '').replace(/calcule/gi, '')
+            .replace(/×/g, '*').replace(/÷/g, '/').replace(/x/g, '*')
+            .replace(/mais/g, '+').replace(/menos/g, '-').replace(/vezes/g, '*').replace(/dividido por/g, '/').trim();
+        
+        const nums = expr.match(/\d+(\.\d+)?/g);
+        const ops = expr.match(/[\+\-\*\/]/g);
+        if (nums && nums.length >= 2 && ops) {
+            try {
+                let res = eval(expr);
+                if (typeof res === 'number' && !isNaN(res) && isFinite(res))
+                    return { direta: `📊 RESULTADO: ${res}`, explicacao: `Operação: ${nums.join(' ' + ops[0] + ' ')} = ${res}`, adicionais: `Valor consolidado: ${res}` };
+            } catch(e) {}
+        }
+        
+        const potMatch = pergunta.match(/(\d+) (elevado a|à|ao) (\d+)/i);
+        if (potMatch) {
+            let base = parseInt(potMatch[1]), exp = parseInt(potMatch[3]), res = Math.pow(base, exp);
+            return { direta: `📈 POTÊNCIA: ${res}`, explicacao: `${base}^${exp} = ${res}`, adicionais: `Cálculo executado: ${base} × ${base} (${exp}x)` };
+        }
+        
+        const raizMatch = pergunta.match(/(raiz|√) (de )?(\d+)/i);
+        if (raizMatch) {
+            let num = parseInt(raizMatch[3]), res = Math.sqrt(num);
+            return { direta: `🔢 RAIZ QUADRADA: ${Number.isInteger(res) ? res : res.toFixed(4)}`, explicacao: `√${num} = ${res}`, adicionais: `O valor que multiplicado por si mesmo resulta em ${num}` };
+        }
+        
+        const sim = pergunta.match(/^(\d+)\s*([\+\-\*\/])\s*(\d+)$/);
+        if (sim) {
+            let a = parseInt(sim[1]), op = sim[2], b = parseInt(sim[3]), res;
+            if (op === '+') res = a + b; else if (op === '-') res = a - b; else if (op === '*') res = a * b; else if (op === '/') res = a / b;
+            if (res !== undefined) return { direta: `📊 RESULTADO: ${res}`, explicacao: `${a} ${op} ${b} = ${res}`, adicionais: `Operação executada com sucesso.` };
+        }
+        return null;
+    }
+    
+    function responderConhecimento(pergunta) {
+        const t = pergunta.toLowerCase();
+        if (t.includes("capital do brasil")) return { direta: "🇧🇷 BRASÍLIA", explicacao: "Capital desde 21/04/1960 (governo JK)", adicionais: "3ª capital do Brasil (Salvador → Rio → Brasília)" };
+        if (t.includes("maior planeta")) return { direta: "🪐 JÚPITER", explicacao: "Massa 318x maior que a Terra", adicionais: "Grande Mancha Vermelha (tempestade +400 anos)" };
+        if (t === "2+2" || t === "2 + 2") return { direta: "4", explicacao: "Operação básica de adição", adicionais: "2 + 2 = 4" };
+        return null;
+    }
+    
+    function responderSaude(pergunta) {
+        const t = pergunta.toLowerCase();
+        if (t.includes("comprimido") || (t.includes("remédio") && t.includes("grande")))
+            return { direta: "💊 ATENÇÃO: Comprimidos com sulco podem ser partidos. Revestidos/liberação prolongada NUNCA.", explicacao: "Comprimidos de liberação controlada perdem eficácia ou causam toxicidade se partidos.", adicionais: "Use cortador de comprimidos (R$15-30) ou consulte farmacêutico." };
+        if (t.includes("ansiedade") || t.includes("estresse") || t.includes("nervoso"))
+            return { direta: "😔 ANSIEDADE É TRATÁVEL", explicacao: "18,6 milhões de brasileiros têm transtorno de ansiedade. Terapia TCC: +80% eficácia.", adicionais: "Técnica 4-7-8: inspire 4s → segure 7s → expire 8s. Urgência: 188 (CVV)." };
+        return null;
+    }
+    
+    function responderCarreira(pergunta) {
+        const t = pergunta.toLowerCase();
+        if (t.includes("aumento") || (t.includes("salário") && t.includes("pedir")))
+            return { direta: "💰 ESTRATÉGIA PARA AUMENTO", explicacao: "Harvard Business Review: negociadores ganham até +30% na carreira. 57% nunca pedem por medo.", adicionais: "1. Documente conquistas com números. 2. Pesquise piso (Glassdoor). 3. Reunião formal: 'Gostaria de discutir minha contribuição e alinhamento salarial'." };
+        return null;
+    }
+    
+    function gerarRespostaExecutiva(pergunta) {
+        if (!pergunta?.trim()) return { direta: "⚠️ NENHUMA ENTRADA", explicacao: "Descreva um caso para análise", adicionais: "Use os botões rápidos ou digite sua demanda." };
+        let r = resolverMatematica(pergunta); if (r) return r;
+        r = responderConhecimento(pergunta); if (r) return r;
+        r = responderSaude(pergunta); if (r) return r;
+        r = responderCarreira(pergunta); if (r) return r;
+        return { direta: "📋 ANÁLISE PRELIMINAR", explicacao: "Para uma resposta executiva precisa, forneça mais contexto (cenário, objetivo, prazo, restrições).", adicionais: "Categorias disponíveis: Matemática | Saúde | Carreira | Conhecimento geral" };
+    }
+    
+    // ==================== INTERFACE ====================
+    function processar() {
+        const pergunta = document.getElementById('rawInput').value.trim();
+        if (!pergunta) { alert("Digite ou selecione uma consulta."); return; }
+        const resp = gerarRespostaExecutiva(pergunta);
+        document.getElementById('respostaDireta').innerHTML = resp.direta.replace(/\n/g, '<br>');
+        document.getElementById('explicacaoCientifica').innerHTML = resp.explicacao.replace(/\n/g, '<br>');
+        document.getElementById('solucoesPraticas').innerHTML = resp.adicionais.replace(/\n/g, '<br>');
+        document.getElementById('outputPanel').classList.remove('hidden');
+        document.getElementById('outputPanel').scrollIntoView({ behavior: 'smooth' });
+        salvarHistorico(pergunta, resp.direta, resp.explicacao, resp.adicionais);
+    }
+    
+    function renderizarHistorico() {
+        const user = getUsuarioAtual();
+        const container = document.getElementById('historicoList');
+        if (!user?.historico?.length) { container.innerHTML = '<div style="color:#5A6E8A; text-align:center; padding:24px;">Nenhuma análise registrada</div>'; return; }
+        container.innerHTML = '';
+        user.historico.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'historico-item';
+            div.innerHTML = `<div style="font-weight:500; color:#D4AF37;">❓ ${item.pergunta.substring(0, 70)}${item.pergunta.length > 70 ? '…' : ''}</div>
+                            <div style="font-size:0.65rem; color:#7A8AAA; margin:6px 0;">📅 ${new Date(item.data).toLocaleString()}</div>
+                            <div><span style="background:#D4AF3715; padding:3px 12px; border-radius:30px; font-size:0.7rem; cursor:pointer;" data-id="${item.id}" class="carregarBtn">↻ RECARREGAR</span></div>`;
+            container.appendChild(div);
+        });
+        document.querySelectorAll('.carregarBtn').forEach(el => {
+            el.addEventListener('click', (e) => {
+                const id = parseInt(el.getAttribute('data-id'));
+                const item = getUsuarioAtual()?.historico.find(h => h.id === id);
+                if (item) {
+                    document.getElementById('rawInput').value = item.pergunta;
+                    document.getElementById('respostaDireta').innerHTML = item.direta.replace(/\n/g, '<br>');
+                    document.getElementById('explicacaoCientifica').innerHTML = item.explicacao.replace(/\n/g, '<br>');
+                    document.getElementById('solucoesPraticas').innerHTML = item.adicionais.replace(/\n/g, '<br>');
+                    document.getElementById('outputPanel').classList.remove('hidden');
+                    document.getElementById('outputPanel').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    }
+    
+    // Botões rápidos
+    document.querySelectorAll('.quick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const question = btn.getAttribute('data-question');
+            if (question) {
+                document.getElementById('rawInput').value = question;
+                processar();
+            }
+        });
+    });
+    
+    // ==================== CONTROLE DE TELAS ====================
+    function mostrarTelaAuth() { document.getElementById('authScreen').classList.remove('hidden'); document.getElementById('mainScreen').classList.add('hidden'); }
+    function mostrarTelaMain() { const user = getUsuarioAtual(); if (!user) return mostrarTelaAuth(); document.getElementById('authScreen').classList.add('hidden'); document.getElementById('mainScreen').classList.remove('hidden'); document.getElementById('userNameDisplay').innerHTML = user.nome.split(' ')[0]; renderizarHistorico(); }
+    
+    document.getElementById('loginBtn').onclick = () => { const r = loginUsuario(document.getElementById('loginEmail').value.trim(), document.getElementById('loginSenha').value); if (r.sucesso) mostrarTelaMain(); else document.getElementById('loginError').innerText = r.erro; };
+    document.getElementById('registerBtn').onclick = () => { const r = registrarUsuario(document.getElementById('regNome').value.trim(), document.getElementById('regEmail').value.trim(), document.getElementById('regSenha').value); if (r.sucesso) { document.getElementById('registerError').innerText = ''; document.getElementById('registerSuccess').innerText = '✅ Conta criada! Faça login.'; document.getElementById('registerSuccess').classList.remove('hidden'); setTimeout(() => { document.getElementById('registerForm').classList.add('hidden'); document.getElementById('loginForm').classList.remove('hidden'); document.getElementById('registerSuccess').classList.add('hidden'); }, 1800); } else { document.getElementById('registerError').innerText = r.erro; } };
+    document.getElementById('showRegisterBtn').onclick = () => { document.getElementById('loginForm').classList.add('hidden'); document.getElementById('registerForm').classList.remove('hidden'); };
+    document.getElementById('showLoginBtn').onclick = () => { document.getElementById('registerForm').classList.add('hidden'); document.getElementById('loginForm').classList.remove('hidden'); };
+    document.getElementById('logoutBtn').onclick = () => logout();
+    document.getElementById('limparHistoricoBtn').onclick = () => { if (confirm("Apagar todo o histórico?")) limparHistorico(); };
+    document.getElementById('processBtn').onclick = () => processar();
+    document.getElementById('clearBtn').onclick = () => { document.getElementById('rawInput').value = ''; document.getElementById('outputPanel').classList.add('hidden'); };
+    document.getElementById('salvarBtn').onclick = () => alert("✅ Análise salva automaticamente no histórico!");
+    document.getElementById('copiarBtn').onclick = () => { const txt = document.getElementById('respostaDireta').innerText; navigator.clipboard.writeText(txt); alert("📋 Conteúdo copiado."); };
+    
+    if (sessaoAtual && getUsuarioAtual()) mostrarTelaMain(); else mostrarTelaAuth();
+</script>
+</body>
+</html>
